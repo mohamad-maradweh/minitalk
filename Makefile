@@ -8,10 +8,12 @@
 		CLIENT = client
 		SERVER = server
 		all: $(CLIENT) $(SERVER)
-		$(CLIENT): $(OBJ_CLIENT)
+		$(CLIENT): $(OBJ_CLIENT) $(LIBFT)
 			$(CC) $(CFLAGS) -c $< -o $@
-		$(SERVER): $(OBJ_SERVER)
+		$(SERVER): $(OBJ_SERVER) $(LIBFT)	
 			$(CC) $(CFLAGS) -c $< -o $@
+		LIBFT=./libft.a 
+		$(LIBFT)= make -C ./libft
 		%.o : %.c
 			$(CC) $(CFLAGS) -c $< -o $@
 		clean:
